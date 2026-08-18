@@ -1,0 +1,3898 @@
+{
+  "name": "CyberSentinel controlled demo",
+  "description": "Seven days of ordinary traffic on an authorized lab network, then an unknown device joins and sends an unusual volume to a previously unseen destination. Synthetic data only; no real network is observed.",
+  "network": "192.168.50.0/24",
+  "salt_note": "mac_hash values assume SERVICE_TOKEN=change-me-service-token",
+  "batches": [
+    {
+      "collected_at": "2026-01-01T09:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T09:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 92930
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T09:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 92930
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T09:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 91412
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T09:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 91412
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T09:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 99055
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T09:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 99055
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-01T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 185861,
+          "bytes_received": 405865,
+          "packets_sent": 132,
+          "packets_received": 552,
+          "connection_count": 5,
+          "unique_destinations": 2,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-01T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 182824,
+          "bytes_received": 493097,
+          "packets_sent": 130,
+          "packets_received": 662,
+          "connection_count": 6,
+          "unique_destinations": 2,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-01T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 198110,
+          "bytes_received": 826224,
+          "packets_sent": 141,
+          "packets_received": 535,
+          "connection_count": 10,
+          "unique_destinations": 3,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-01T13:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T13:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 125320
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T13:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 125320
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T13:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 102140
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T13:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 102140
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T13:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 127845
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T13:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 127845
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-01T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 250641,
+          "bytes_received": 573795,
+          "packets_sent": 179,
+          "packets_received": 780,
+          "connection_count": 5,
+          "unique_destinations": 4,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-01T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 204280,
+          "bytes_received": 737480,
+          "packets_sent": 145,
+          "packets_received": 768,
+          "connection_count": 10,
+          "unique_destinations": 3,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-01T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 255690,
+          "bytes_received": 780811,
+          "packets_sent": 182,
+          "packets_received": 428,
+          "connection_count": 12,
+          "unique_destinations": 2,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-01T17:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T17:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 127980
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T17:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 127980
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T17:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 112343
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T17:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 112343
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T17:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 103860
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T17:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 103860
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-01T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 255961,
+          "bytes_received": 403078,
+          "packets_sent": 182,
+          "packets_received": 609,
+          "connection_count": 10,
+          "unique_destinations": 3,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-01T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 224687,
+          "bytes_received": 467985,
+          "packets_sent": 160,
+          "packets_received": 416,
+          "connection_count": 8,
+          "unique_destinations": 4,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-01T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 207720,
+          "bytes_received": 767832,
+          "packets_sent": 148,
+          "packets_received": 528,
+          "connection_count": 11,
+          "unique_destinations": 4,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-01T21:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T21:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 116455
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T21:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 116455
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T21:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 97115
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T21:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 97115
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T21:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 111768
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-01T21:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 111768
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-01T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 232911,
+          "bytes_received": 683697,
+          "packets_sent": 166,
+          "packets_received": 437,
+          "connection_count": 11,
+          "unique_destinations": 2,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-01T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 194231,
+          "bytes_received": 647904,
+          "packets_sent": 138,
+          "packets_received": 417,
+          "connection_count": 7,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-01T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 223536,
+          "bytes_received": 503158,
+          "packets_sent": 159,
+          "packets_received": 641,
+          "connection_count": 6,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-02T09:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T09:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 110016
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T09:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 110016
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T09:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 117724
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T09:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 117724
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T09:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 94867
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T09:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 94867
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-02T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 220033,
+          "bytes_received": 885230,
+          "packets_sent": 157,
+          "packets_received": 427,
+          "connection_count": 8,
+          "unique_destinations": 3,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-02T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 235448,
+          "bytes_received": 513206,
+          "packets_sent": 168,
+          "packets_received": 502,
+          "connection_count": 11,
+          "unique_destinations": 4,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-02T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 189734,
+          "bytes_received": 830049,
+          "packets_sent": 135,
+          "packets_received": 641,
+          "connection_count": 8,
+          "unique_destinations": 3,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-02T13:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T13:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 108893
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T13:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 108893
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T13:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 107151
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T13:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 107151
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T13:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 92808
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T13:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 92808
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-02T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 217786,
+          "bytes_received": 411859,
+          "packets_sent": 155,
+          "packets_received": 796,
+          "connection_count": 10,
+          "unique_destinations": 3,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-02T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 214303,
+          "bytes_received": 798889,
+          "packets_sent": 153,
+          "packets_received": 617,
+          "connection_count": 5,
+          "unique_destinations": 3,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-02T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 185617,
+          "bytes_received": 486659,
+          "packets_sent": 132,
+          "packets_received": 412,
+          "connection_count": 9,
+          "unique_destinations": 3,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-02T17:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T17:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 127738
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T17:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 127738
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T17:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 94389
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T17:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 94389
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T17:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 103038
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T17:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 103038
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-02T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 255477,
+          "bytes_received": 468038,
+          "packets_sent": 182,
+          "packets_received": 427,
+          "connection_count": 9,
+          "unique_destinations": 3,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-02T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 188778,
+          "bytes_received": 527965,
+          "packets_sent": 134,
+          "packets_received": 672,
+          "connection_count": 9,
+          "unique_destinations": 3,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-02T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 206076,
+          "bytes_received": 436846,
+          "packets_sent": 147,
+          "packets_received": 499,
+          "connection_count": 6,
+          "unique_destinations": 4,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-02T21:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T21:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 124848
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T21:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 124848
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T21:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 108547
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T21:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 108547
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T21:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 103379
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-02T21:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 103379
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-02T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 249697,
+          "bytes_received": 601394,
+          "packets_sent": 178,
+          "packets_received": 421,
+          "connection_count": 7,
+          "unique_destinations": 4,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-02T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 217094,
+          "bytes_received": 815760,
+          "packets_sent": 155,
+          "packets_received": 698,
+          "connection_count": 8,
+          "unique_destinations": 2,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-02T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 206759,
+          "bytes_received": 691674,
+          "packets_sent": 147,
+          "packets_received": 781,
+          "connection_count": 12,
+          "unique_destinations": 2,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-03T09:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T09:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 125580
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T09:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 125580
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T09:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 121982
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T09:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 121982
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T09:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 117320
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T09:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 117320
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-03T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 251161,
+          "bytes_received": 761645,
+          "packets_sent": 179,
+          "packets_received": 576,
+          "connection_count": 8,
+          "unique_destinations": 2,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-03T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 243964,
+          "bytes_received": 756228,
+          "packets_sent": 174,
+          "packets_received": 519,
+          "connection_count": 12,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-03T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 234641,
+          "bytes_received": 506153,
+          "packets_sent": 167,
+          "packets_received": 789,
+          "connection_count": 6,
+          "unique_destinations": 3,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-03T13:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T13:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 122250
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T13:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 122250
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T13:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 129282
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T13:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 129282
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T13:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 125195
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T13:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 125195
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-03T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 244500,
+          "bytes_received": 413416,
+          "packets_sent": 174,
+          "packets_received": 641,
+          "connection_count": 7,
+          "unique_destinations": 3,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-03T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 258565,
+          "bytes_received": 782638,
+          "packets_sent": 184,
+          "packets_received": 549,
+          "connection_count": 12,
+          "unique_destinations": 2,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-03T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 250390,
+          "bytes_received": 643092,
+          "packets_sent": 178,
+          "packets_received": 716,
+          "connection_count": 5,
+          "unique_destinations": 3,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-03T17:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T17:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 114398
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T17:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 114398
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T17:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 115588
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T17:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 115588
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T17:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 102654
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T17:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 102654
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-03T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 228797,
+          "bytes_received": 704977,
+          "packets_sent": 163,
+          "packets_received": 412,
+          "connection_count": 9,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-03T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 231176,
+          "bytes_received": 730218,
+          "packets_sent": 165,
+          "packets_received": 619,
+          "connection_count": 8,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-03T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 205308,
+          "bytes_received": 604069,
+          "packets_sent": 146,
+          "packets_received": 696,
+          "connection_count": 12,
+          "unique_destinations": 4,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-03T21:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T21:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 97145
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T21:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 97145
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T21:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 116449
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T21:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 116449
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T21:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 97484
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-03T21:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 97484
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-03T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 194290,
+          "bytes_received": 593300,
+          "packets_sent": 138,
+          "packets_received": 472,
+          "connection_count": 7,
+          "unique_destinations": 2,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-03T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 232899,
+          "bytes_received": 423518,
+          "packets_sent": 166,
+          "packets_received": 683,
+          "connection_count": 7,
+          "unique_destinations": 3,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-03T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 194969,
+          "bytes_received": 538920,
+          "packets_sent": 139,
+          "packets_received": 507,
+          "connection_count": 11,
+          "unique_destinations": 2,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-04T09:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T09:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 96034
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T09:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 96034
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T09:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 108725
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T09:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 108725
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T09:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 102090
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T09:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 102090
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-04T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 192068,
+          "bytes_received": 744153,
+          "packets_sent": 137,
+          "packets_received": 610,
+          "connection_count": 10,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-04T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 217451,
+          "bytes_received": 770266,
+          "packets_sent": 155,
+          "packets_received": 735,
+          "connection_count": 11,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-04T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 204181,
+          "bytes_received": 484873,
+          "packets_sent": 145,
+          "packets_received": 767,
+          "connection_count": 12,
+          "unique_destinations": 2,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-04T13:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T13:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 125294
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T13:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 125294
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T13:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 101668
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T13:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 101668
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T13:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 110976
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T13:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 110976
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-04T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 250589,
+          "bytes_received": 550682,
+          "packets_sent": 178,
+          "packets_received": 610,
+          "connection_count": 12,
+          "unique_destinations": 2,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-04T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 203337,
+          "bytes_received": 492345,
+          "packets_sent": 145,
+          "packets_received": 459,
+          "connection_count": 6,
+          "unique_destinations": 2,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-04T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 221953,
+          "bytes_received": 855969,
+          "packets_sent": 158,
+          "packets_received": 678,
+          "connection_count": 6,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-04T17:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T17:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 108151
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T17:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 108151
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T17:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 116145
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T17:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 116145
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T17:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 99614
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T17:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 99614
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-04T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 216303,
+          "bytes_received": 619903,
+          "packets_sent": 154,
+          "packets_received": 437,
+          "connection_count": 7,
+          "unique_destinations": 2,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-04T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 232291,
+          "bytes_received": 525135,
+          "packets_sent": 165,
+          "packets_received": 713,
+          "connection_count": 5,
+          "unique_destinations": 2,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-04T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 199228,
+          "bytes_received": 631682,
+          "packets_sent": 142,
+          "packets_received": 772,
+          "connection_count": 6,
+          "unique_destinations": 3,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-04T21:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T21:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 96442
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T21:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 96442
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T21:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 90796
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T21:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 90796
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T21:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 103311
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-04T21:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 103311
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-04T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 192884,
+          "bytes_received": 768223,
+          "packets_sent": 137,
+          "packets_received": 700,
+          "connection_count": 10,
+          "unique_destinations": 2,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-04T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 181593,
+          "bytes_received": 768897,
+          "packets_sent": 129,
+          "packets_received": 769,
+          "connection_count": 7,
+          "unique_destinations": 3,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-04T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 206622,
+          "bytes_received": 646865,
+          "packets_sent": 147,
+          "packets_received": 613,
+          "connection_count": 5,
+          "unique_destinations": 4,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-05T09:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T09:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 118041
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T09:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 118041
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T09:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 127624
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T09:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 127624
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T09:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 94895
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T09:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 94895
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-05T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 236083,
+          "bytes_received": 618354,
+          "packets_sent": 168,
+          "packets_received": 793,
+          "connection_count": 5,
+          "unique_destinations": 2,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-05T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 255248,
+          "bytes_received": 585079,
+          "packets_sent": 182,
+          "packets_received": 555,
+          "connection_count": 12,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-05T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 189791,
+          "bytes_received": 646632,
+          "packets_sent": 135,
+          "packets_received": 410,
+          "connection_count": 8,
+          "unique_destinations": 4,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-05T13:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T13:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 117384
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T13:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 117384
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T13:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 107631
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T13:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 107631
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T13:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 118480
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T13:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 118480
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-05T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 234769,
+          "bytes_received": 512076,
+          "packets_sent": 167,
+          "packets_received": 793,
+          "connection_count": 12,
+          "unique_destinations": 4,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-05T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 215263,
+          "bytes_received": 819606,
+          "packets_sent": 153,
+          "packets_received": 574,
+          "connection_count": 5,
+          "unique_destinations": 2,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-05T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 236960,
+          "bytes_received": 727069,
+          "packets_sent": 169,
+          "packets_received": 555,
+          "connection_count": 12,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-05T17:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T17:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 123634
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T17:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 123634
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T17:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 124642
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T17:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 124642
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T17:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 90128
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T17:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 90128
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-05T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 247268,
+          "bytes_received": 642371,
+          "packets_sent": 176,
+          "packets_received": 650,
+          "connection_count": 10,
+          "unique_destinations": 2,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-05T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 249284,
+          "bytes_received": 888155,
+          "packets_sent": 178,
+          "packets_received": 706,
+          "connection_count": 7,
+          "unique_destinations": 4,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-05T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 180256,
+          "bytes_received": 482646,
+          "packets_sent": 128,
+          "packets_received": 576,
+          "connection_count": 6,
+          "unique_destinations": 3,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-05T21:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T21:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 103765
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T21:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 103765
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T21:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 129637
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T21:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 129637
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T21:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 100000
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-05T21:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 100000
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-05T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 207531,
+          "bytes_received": 460997,
+          "packets_sent": 148,
+          "packets_received": 666,
+          "connection_count": 8,
+          "unique_destinations": 4,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-05T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 259274,
+          "bytes_received": 732542,
+          "packets_sent": 185,
+          "packets_received": 760,
+          "connection_count": 8,
+          "unique_destinations": 2,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-05T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 200001,
+          "bytes_received": 875933,
+          "packets_sent": 142,
+          "packets_received": 716,
+          "connection_count": 12,
+          "unique_destinations": 3,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-06T09:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T09:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 93890
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T09:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 93890
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T09:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 107181
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T09:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 107181
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T09:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 125981
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T09:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 125981
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-06T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 187781,
+          "bytes_received": 541743,
+          "packets_sent": 134,
+          "packets_received": 453,
+          "connection_count": 8,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-06T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 214362,
+          "bytes_received": 785838,
+          "packets_sent": 153,
+          "packets_received": 467,
+          "connection_count": 8,
+          "unique_destinations": 4,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-06T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 251963,
+          "bytes_received": 822847,
+          "packets_sent": 179,
+          "packets_received": 521,
+          "connection_count": 12,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-06T13:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T13:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 104761
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T13:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 104761
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T13:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 120544
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T13:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 120544
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T13:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 115440
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T13:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 115440
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-06T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 209522,
+          "bytes_received": 410619,
+          "packets_sent": 149,
+          "packets_received": 505,
+          "connection_count": 11,
+          "unique_destinations": 3,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-06T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 241088,
+          "bytes_received": 734090,
+          "packets_sent": 172,
+          "packets_received": 591,
+          "connection_count": 5,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-06T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 230880,
+          "bytes_received": 590135,
+          "packets_sent": 164,
+          "packets_received": 415,
+          "connection_count": 12,
+          "unique_destinations": 2,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-06T17:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T17:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 117764
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T17:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 117764
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T17:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 119459
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T17:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 119459
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T17:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 92810
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T17:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 92810
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-06T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 235528,
+          "bytes_received": 528327,
+          "packets_sent": 168,
+          "packets_received": 447,
+          "connection_count": 11,
+          "unique_destinations": 3,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-06T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 238918,
+          "bytes_received": 852204,
+          "packets_sent": 170,
+          "packets_received": 650,
+          "connection_count": 6,
+          "unique_destinations": 4,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-06T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 185620,
+          "bytes_received": 698155,
+          "packets_sent": 132,
+          "packets_received": 455,
+          "connection_count": 7,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-06T21:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T21:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 125394
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T21:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 125394
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T21:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 126353
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T21:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 126353
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T21:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 115325
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-06T21:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 115325
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-06T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 250788,
+          "bytes_received": 691343,
+          "packets_sent": 179,
+          "packets_received": 673,
+          "connection_count": 5,
+          "unique_destinations": 3,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-06T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 252706,
+          "bytes_received": 468999,
+          "packets_sent": 180,
+          "packets_received": 756,
+          "connection_count": 12,
+          "unique_destinations": 3,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-06T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 230651,
+          "bytes_received": 889851,
+          "packets_sent": 164,
+          "packets_received": 460,
+          "connection_count": 6,
+          "unique_destinations": 2,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-07T09:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T09:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 107351
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T09:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 107351
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T09:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 90900
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T09:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 90900
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T09:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 106032
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T09:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 106032
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-07T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 214702,
+          "bytes_received": 502202,
+          "packets_sent": 153,
+          "packets_received": 628,
+          "connection_count": 5,
+          "unique_destinations": 3,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-07T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 181801,
+          "bytes_received": 462124,
+          "packets_sent": 129,
+          "packets_received": 682,
+          "connection_count": 9,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-07T09:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 212064,
+          "bytes_received": 438347,
+          "packets_sent": 151,
+          "packets_received": 533,
+          "connection_count": 12,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-07T13:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T13:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 105707
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T13:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 105707
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T13:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 96185
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T13:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 96185
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T13:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 107133
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T13:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 107133
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-07T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 211414,
+          "bytes_received": 807614,
+          "packets_sent": 151,
+          "packets_received": 514,
+          "connection_count": 6,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-07T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 192371,
+          "bytes_received": 550872,
+          "packets_sent": 137,
+          "packets_received": 646,
+          "connection_count": 5,
+          "unique_destinations": 2,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-07T13:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 214267,
+          "bytes_received": 830218,
+          "packets_sent": 153,
+          "packets_received": 694,
+          "connection_count": 11,
+          "unique_destinations": 2,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-07T17:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T17:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 102985
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T17:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 102985
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T17:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 125859
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T17:00:00+00:00",
+          "dst_ip": "151.101.1.140",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 125859
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T17:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 117946
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T17:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 117946
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-07T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 205971,
+          "bytes_received": 896889,
+          "packets_sent": 147,
+          "packets_received": 571,
+          "connection_count": 9,
+          "unique_destinations": 3,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-07T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 251718,
+          "bytes_received": 782674,
+          "packets_sent": 179,
+          "packets_received": 626,
+          "connection_count": 7,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-07T17:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 235893,
+          "bytes_received": 644511,
+          "packets_sent": 168,
+          "packets_received": 759,
+          "connection_count": 7,
+          "unique_destinations": 2,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-07T21:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T21:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 123195
+        },
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T21:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 123195
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T21:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 99669
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T21:00:00+00:00",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 99669
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T21:00:00+00:00",
+          "dst_ip": "142.250.185.78",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 115756
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-07T21:00:00+00:00",
+          "dst_ip": "104.16.132.229",
+          "dst_port": 443,
+          "protocol": "tcp",
+          "bytes_sent": 115756
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "bucket_start": "2026-01-07T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 246391,
+          "bytes_received": 686149,
+          "packets_sent": 175,
+          "packets_received": 456,
+          "connection_count": 5,
+          "unique_destinations": 4,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-07T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 199339,
+          "bytes_received": 715569,
+          "packets_sent": 142,
+          "packets_received": 744,
+          "connection_count": 5,
+          "unique_destinations": 4,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        },
+        {
+          "device_mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "bucket_start": "2026-01-07T21:00:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 231512,
+          "bytes_received": 629369,
+          "packets_sent": 165,
+          "packets_received": 660,
+          "connection_count": 10,
+          "unique_destinations": 3,
+          "unique_ports": 3,
+          "top_protocols": {
+            "tcp": 8,
+            "udp": 2
+          }
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-01-08T10:00:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "0fae9e7486efe66de48f072da3621d9f11ad3995176e3fba0783e7aff7247526",
+          "vendor": "Espressif",
+          "hostname": null,
+          "ip": "192.168.50.57",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "0fae9e7486efe66de48f072da3621d9f11ad3995176e3fba0783e7aff7247526",
+          "event_type": "DEVICE_JOINED",
+          "occurred_at": "2026-01-08T10:00:00+00:00",
+          "protocol": "arp"
+        }
+      ],
+      "traffic": []
+    },
+    {
+      "collected_at": "2026-01-08T10:06:00+00:00",
+      "authorized_cidrs": [
+        "192.168.50.0/24"
+      ],
+      "devices": [
+        {
+          "mac_hash": "a7ceb0953178537d05f648f164f9785b819c2731c2c223d92e886b63c50cb915",
+          "vendor": "Raspberry Pi",
+          "hostname": "pi-sensor",
+          "ip": "192.168.50.10",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "vendor": "Apple",
+          "hostname": "workstation",
+          "ip": "192.168.50.11",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "fb4702abd746d9d0005b6f6f7e38b8af9e2d48e5a4133579b38106cc84d6d9f5",
+          "vendor": "VMware",
+          "hostname": "lab-vm",
+          "ip": "192.168.50.12",
+          "source": "arp"
+        },
+        {
+          "mac_hash": "0fae9e7486efe66de48f072da3621d9f11ad3995176e3fba0783e7aff7247526",
+          "vendor": "Espressif",
+          "hostname": null,
+          "ip": "192.168.50.57",
+          "source": "arp"
+        }
+      ],
+      "events": [
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "event_type": "NEW_CONNECTION",
+          "occurred_at": "2026-01-08T10:06:00+00:00",
+          "dst_ip": "203.0.113.9",
+          "dst_port": 8443,
+          "protocol": "tcp",
+          "bytes_sent": 4120399100,
+          "packet_count": 2900000
+        }
+      ],
+      "traffic": [
+        {
+          "device_mac_hash": "fcc80b961a6e7f51dac78e8c47e524534a29a8d263cbd0a22288402f29ce3c14",
+          "bucket_start": "2026-01-08T10:06:00+00:00",
+          "bucket_seconds": 300,
+          "bytes_sent": 4120399100,
+          "bytes_received": 4021000,
+          "packets_sent": 2900000,
+          "packets_received": 40000,
+          "connection_count": 88,
+          "unique_destinations": 3,
+          "unique_ports": 2,
+          "top_protocols": {
+            "tcp": 88
+          }
+        }
+      ]
+    }
+  ]
+}

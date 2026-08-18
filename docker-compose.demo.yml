@@ -1,0 +1,18 @@
+# Demo-only overrides. Never apply this to a real deployment.
+#
+# The controlled demo scans a synthetic decoy page served on the host's loopback
+# interface, which the SSRF guard blocks by default — correctly, since scanning
+# inside the perimeter is exactly what that guard exists to prevent. The demo
+# lifts it explicitly here so the exception is visible in a file rather than
+# hidden in a default.
+#
+# Usage:  docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d
+services:
+  backend:
+    environment:
+      ALLOW_PRIVATE_SCAN_TARGETS: "true"
+      ALLOW_SELF_REGISTER: "true"
+      ENVIRONMENT: development
+    extra_hosts:
+      # Linux does not provide host.docker.internal by default.
+      - "host.docker.internal:host-gateway"

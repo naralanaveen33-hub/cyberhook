@@ -1,0 +1,99 @@
+name: cybersentinel
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cybersentinel}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
+      POSTGRES_DB: ${POSTGRES_DB:-cybersentinel}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cybersentinel} -d ${POSTGRES_DB:-cybersentinel}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    restart: unless-stopped
+    # Not published: only the backend needs to reach the database.
+    expose:
+      - "5432"
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-cybersentinel}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-cybersentinel}
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set (32+ chars)}
+      SERVICE_TOKEN: ${SERVICE_TOKEN:?SERVICE_TOKEN must be set}
+      MAC_HASH_SALT: ${MAC_HASH_SALT:?MAC_HASH_SALT must be set}
+      AUTHORIZED_CIDRS: ${AUTHORIZED_CIDRS:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-claude-opus-5}
+      LLM_ENABLED: ${LLM_ENABLED:-true}
+      ALLOW_SELF_REGISTER: ${ALLOW_SELF_REGISTER:-false}
+      BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      ALLOW_PRIVATE_SCAN_TARGETS: ${ALLOW_PRIVATE_SCAN_TARGETS:-false}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    expose:
+      - "8000"
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-8080}:8080"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  # Opt-in. The stack runs fully without it, which is what the fixture-mode demo
+  # relies on: `docker compose up` never touches a network interface unless you
+  # explicitly ask for this profile.
+  monitor:
+    build:
+      context: .
+      dockerfile: docker/monitor.Dockerfile
+    profiles: ["monitor"]
+    environment:
+      BACKEND_URL: http://backend:8000
+      SERVICE_TOKEN: ${SERVICE_TOKEN}
+      MONITOR_ID: ${MONITOR_ID:-monitor-1}
+      MODE: ${MONITOR_MODE:-fixture}
+      AUTHORIZED_CIDRS: ${AUTHORIZED_CIDRS:-}
+      AUTHORIZATION_ACK: ${AUTHORIZATION_ACK:-}
+      INTERVAL_SECONDS: ${MONITOR_INTERVAL:-60}
+      FIXTURE_PATH: ${FIXTURE_PATH:-fixtures/demo_scenario.json}
+      FIXTURE_LOOP: ${FIXTURE_LOOP:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    # Live mode needs the host's network view. Left commented deliberately:
+    # enabling it is an explicit act, and it only makes sense with
+    # MONITOR_MODE=live plus a populated AUTHORIZED_CIDRS.
+    # network_mode: host
+
+volumes:
+  postgres-data:
