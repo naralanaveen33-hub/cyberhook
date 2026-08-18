@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>CyberSentinel Settings</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    max-width: 480px; margin: 40px auto; padding: 0 20px;
+    font: 14px/1.5 -apple-system, Segoe UI, sans-serif;
+    background: #0f172a; color: #e2e8f0;
+  }
+  h1 { font-size: 18px; display: flex; align-items: center; gap: 8px; }
+  fieldset { border: 1px solid #334155; border-radius: 8px; margin-bottom: 16px; padding: 12px 16px; }
+  legend { padding: 0 6px; color: #94a3b8; }
+  label { display: block; margin: 8px 0 4px; }
+  input[type=text], select { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid #334155;
+    background: #1e293b; color: #e2e8f0; box-sizing: border-box; }
+  .radio-row { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+  button { margin-top: 12px; padding: 8px 16px; border-radius: 6px; border: none;
+    background: #2563eb; color: white; cursor: pointer; font: inherit; }
+  #saved { color: #22c55e; margin-left: 10px; opacity: 0; transition: opacity .2s; }
+  .muted { color: #94a3b8; font-size: 12px; }
+</style>
+</head>
+<body>
+  <h1>🛡️ CyberSentinel Link Guard — Settings</h1>
+
+  <fieldset>
+    <legend>Protection</legend>
+    <div class="radio-row">
+      <input type="checkbox" id="protectionOn" />
+      <label for="protectionOn" style="margin:0">Protection ON</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Scan mode</legend>
+    <div class="radio-row"><input type="radio" name="scanMode" id="mode-all" value="all"><label for="mode-all" style="margin:0">All supported links</label></div>
+    <div class="radio-row"><input type="radio" name="scanMode" id="mode-suspicious" value="suspicious"><label for="mode-suspicious" style="margin:0">Suspicious links only</label></div>
+    <div class="radio-row"><input type="radio" name="scanMode" id="mode-manual" value="manual"><label for="mode-manual" style="margin:0">Manual mode (no auto-interception)</label></div>
+    <p class="muted">"Suspicious links only" uses a quick local heuristic to decide whether to pause you — the actual risk score always comes from the CyberSentinel backend.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Warning level</legend>
+    <div class="radio-row"><input type="radio" name="warningLevel" id="warn-medium" value="medium"><label for="warn-medium" style="margin:0">Medium and above</label></div>
+    <div class="radio-row"><input type="radio" name="warningLevel" id="warn-high" value="high"><label for="warn-high" style="margin:0">High and above</label></div>
+    <div class="radio-row"><input type="radio" name="warningLevel" id="warn-critical" value="critical"><label for="warn-critical" style="margin:0">Critical only</label></div>
+    <p class="muted">Links scored below this level pass straight through — still scanned and logged, just without a pause. Unknown-risk links always pause.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Dashboard</legend>
+    <label for="dashboardUrl">CyberSentinel backend URL</label>
+    <input type="text" id="dashboardUrl" placeholder="http://localhost:8080" />
+  </fieldset>
+
+  <button id="save">Save</button>
+  <span id="saved">Saved</span>
+
+  <script src="options.js"></script>
+</body>
+</html>

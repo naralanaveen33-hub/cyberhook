@@ -5,7 +5,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Query, Request
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, IPvAnyAddress
 from sqlalchemy import desc, func, select
 
 from app.core.deps import DB, RequireAnalyst, RequireViewer, client_ip
@@ -26,7 +26,7 @@ class DeviceOut(ORMModel):
     mac_hash: str
     vendor: str | None
     hostname: str | None
-    last_ip: str | None
+    last_ip: IPvAnyAddress | None
     device_type: str | None
     os_guess: str | None
     status: DeviceStatus

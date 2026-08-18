@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>CyberSentinel</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    width: 260px; margin: 0; padding: 14px;
+    font: 13px/1.4 -apple-system, Segoe UI, sans-serif;
+    background: #0f172a; color: #e2e8f0;
+  }
+  h1 { font-size: 14px; margin: 0 0 12px; display: flex; align-items: center; gap: 6px; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .muted { color: #94a3b8; }
+  .status { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #64748b; }
+  .dot.on { background: #22c55e; }
+  .dot.off { background: #ef4444; }
+  .risk { font-weight: 700; }
+  .risk.LOW { color: #22c55e; } .risk.MEDIUM { color: #eab308; }
+  .risk.HIGH { color: #f97316; } .risk.CRITICAL { color: #ef4444; } .risk.UNKNOWN { color: #94a3b8; }
+  button, .toggle {
+    width: 100%; padding: 8px; margin-top: 4px; border-radius: 6px; border: 1px solid #334155;
+    background: #1e293b; color: #e2e8f0; cursor: pointer; font: inherit;
+  }
+  button:hover { background: #334155; }
+  button.primary { background: #2563eb; border-color: #2563eb; }
+  hr { border: none; border-top: 1px solid #1e293b; margin: 12px 0; }
+</style>
+</head>
+<body>
+  <h1>🛡️ CyberSentinel</h1>
+
+  <div class="row">
+    <span class="muted">Protection</span>
+    <span class="status"><span id="dot" class="dot"></span><span id="statusText">…</span></span>
+  </div>
+
+  <div class="row">
+    <span class="muted">Last scan</span>
+    <span id="lastDomain">—</span>
+  </div>
+  <div class="row">
+    <span class="muted">Risk</span>
+    <span id="lastRisk" class="risk">—</span>
+  </div>
+
+  <hr />
+
+  <button id="toggleProtection">Toggle protection</button>
+  <button id="openDashboard" class="primary">Open Dashboard</button>
+  <button id="openOptions">Settings</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

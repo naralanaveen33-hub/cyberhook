@@ -34,6 +34,9 @@ services:
       AUTHORIZED_CIDRS: ${AUTHORIZED_CIDRS:-}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_REFERER: ${LLM_REFERER:-}
       LLM_MODEL: ${LLM_MODEL:-claude-opus-5}
       LLM_ENABLED: ${LLM_ENABLED:-true}
       ALLOW_SELF_REGISTER: ${ALLOW_SELF_REGISTER:-false}
