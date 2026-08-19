@@ -11,5 +11,9 @@ httpx>=0.28.1,<0.29
 dnspython>=2.7.0
 tldextract>=5.1.3
 python-multipart>=0.0.20
-anthropic>=0.42.0
+# Optional. The security workflow (scan -> score -> classify -> explain) is fully
+# deterministic and never calls a model. Install this only if you enable the
+# optional analyst-side AI investigation with LLM_ENABLED=true and an Anthropic
+# key; the import is lazy, so its absence cannot affect the core product.
+# anthropic>=0.42.0
 websockets>=13.0

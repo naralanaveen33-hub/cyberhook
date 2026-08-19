@@ -6,7 +6,6 @@ written to the audit log either way.
 """
 from __future__ import annotations
 
-import asyncio
 import base64
 import binascii
 import uuid
@@ -20,16 +19,13 @@ from app.core.deps import DB, client_ip, current_user
 from app.core.errors import Forbidden, NotFound, ScanRejected
 from app.core.ratelimit import limiter
 from app.core.security import gateway_token, verify_gateway_token
-from app.db.enums import GatewayAction, RiskBand
-from app.db.models import AIAnalysis, SecuritySignal, ThreatDetection, UrlScan
+from app.db.enums import GatewayAction, RiskBand, ScanStatus
+from app.db.models import SecuritySignal, ThreatDetection, UrlScan
 from app.schemas.scan import GatewayDecision, ScanResult
 from app.services import audit
+from app.services.explain import explain_scan
 from app.services.url_scanner.orchestrator import scan_url
 
-#: Bound on how long the interstitial will wait for a fresh AI explanation
-#: before telling the client to poll again. The scan verdict itself never
-#: waits on this — it is already returned by GET /gateway.
-_EXPLAIN_TIMEOUT_SECONDS = 15
 
 router = APIRouter(prefix="/gateway", tags=["gateway"])
 
@@ -48,11 +44,134 @@ _REUSE_SECONDS = 300
 
 
 def _decode(u: str) -> str:
+    if not u:
+        return ""
+    if u.startswith("http://") or u.startswith("https://"):
+        return u
+    import urllib.parse
+    unquoted = urllib.parse.unquote(u)
+    if unquoted.startswith("http://") or unquoted.startswith("https://"):
+        return unquoted
     try:
         padded = u + "=" * (-len(u) % 4)
-        return base64.urlsafe_b64decode(padded.encode()).decode("utf-8")
-    except (binascii.Error, UnicodeDecodeError, ValueError):
-        return u  # a plain URL is accepted too; validation happens downstream
+        decoded = base64.urlsafe_b64decode(padded.encode()).decode("utf-8")
+        if decoded.startswith("http://") or decoded.startswith("https://"):
+            return decoded
+    except Exception:
+        pass
+    try:
+        padded = u + "=" * (-len(u) % 4)
+        decoded = base64.b64decode(padded.encode()).decode("utf-8")
+        if decoded.startswith("http://") or decoded.startswith("https://"):
+            return decoded
+    except Exception:
+        pass
+    return unquoted
+
+
+#: Rejections that describe "we could not safely look at this", as opposed to
+#: "this is not a navigable web link at all". The former is a legitimate UNKNOWN
+#: the user may knowingly accept; the latter stays a hard refusal.
+_UNSCANNABLE_CODES = {
+    "BLOCKED_TARGET",   # private / reserved / loopback / CGNAT address
+    "BAD_HOSTNAME",     # single-label hosts: "localhost", intranet names
+    "DNS_FAILURE",
+    "DNS_EMPTY",
+}
+
+
+#: What to tell the user, in their terms. The raw validator message is written
+#: for an operator reading logs, not for someone deciding whether to click.
+_UNSCANNABLE_REASON = {
+    "BAD_HOSTNAME": (
+        "This is a local or intranet address (it has no public domain name), so "
+        "CyberSentinel's scanner cannot reach it to check it."
+    ),
+    "BLOCKED_TARGET": (
+        "The destination resolves to a private or reserved address. CyberSentinel "
+        "never connects to addresses inside a private network, so it cannot check "
+        "this one."
+    ),
+    "DNS_FAILURE": (
+        "The destination's name could not be resolved, so there was nothing for "
+        "CyberSentinel to check."
+    ),
+    "DNS_EMPTY": (
+        "The destination's name resolved to no addresses, so there was nothing "
+        "for CyberSentinel to check."
+    ),
+}
+
+
+def _web_parts(raw: str):
+    """Best-effort parse for a URL the normaliser refused.
+
+    Only http(s) links with a host are eligible for a user override — the point
+    is a destination the *browser* can legitimately reach but the *scanner* may
+    not touch. Anything else stays a hard refusal.
+    """
+    from urllib.parse import urlsplit
+
+    candidate = raw.strip()
+    if "://" not in candidate:
+        candidate = "http://" + candidate
+    parts = urlsplit(candidate)
+    if parts.scheme not in ("http", "https") or not parts.hostname:
+        return None
+    return parts, candidate
+
+
+def _can_offer_choice(exc: ScanRejected, raw: str) -> bool:
+    return _rejection_code(exc) in _UNSCANNABLE_CODES and _web_parts(raw) is not None
+
+
+def _rejection_code(exc: ScanRejected) -> str | None:
+    for err in getattr(exc, "errors", None) or []:
+        if err.get("code"):
+            return err["code"]
+    return None
+
+
+async def _unscannable_scan(db, raw: str, exc: ScanRejected, parsed=None) -> UrlScan:
+    """Record an honest UNKNOWN for a destination the scanner must not fetch.
+
+    Nothing is requested from the host: the guard refuses before any row is
+    written and before any socket is opened, so this row is built purely from the
+    URL string. UNKNOWN is not a verdict of malice — the score stays NULL rather
+    than being inflated — it records only that no evidence could be gathered.
+    Creating the row is what gives the checkpoint a scan id and decision token,
+    so the user can make an audited choice instead of facing a dead end.
+    """
+    from app.core.security import sha256
+
+    if parsed is not None:
+        normalised, scheme, host = parsed.normalised, parsed.scheme, parsed.host
+    else:
+        parts, candidate = _web_parts(raw)
+        normalised, scheme, host = candidate, parts.scheme, parts.hostname
+
+    now = datetime.now(timezone.utc)
+    scan = UrlScan(
+        id=uuid.uuid4(),
+        url=raw[:2048],
+        url_hash=sha256(normalised),
+        normalised_url=normalised,
+        scheme=scheme,
+        domain=host,
+        status=ScanStatus.BLOCKED,
+        risk_score=None,
+        risk_band=RiskBand.UNKNOWN,
+        confidence=0,
+        evidence_coverage=0,
+        error_code=_rejection_code(exc) or "UNSCANNABLE",
+        error_detail=_UNSCANNABLE_REASON.get(_rejection_code(exc), exc.detail),
+        unavailable=["scan.not_permitted"],
+        requested_at=now,
+        completed_at=now,
+    )
+    db.add(scan)
+    await db.flush()
+    return scan
 
 
 @router.get("")
@@ -70,17 +189,23 @@ async def interstitial(
     from app.core.security import sha256
     from app.services.url_scanner.validator import normalise
 
+    parsed = None
+    scan = None
     try:
         parsed = normalise(url)
     except ScanRejected as exc:
-        await audit.record(
-            db, action="gateway.rejected", outcome="denied", actor_label="gateway",
-            ip_address=client_ip(request), details={"url": url[:200], "reason": exc.detail},
-        )
-        await db.commit()
-        raise
+        if not _can_offer_choice(exc, url):
+            await audit.record(
+                db, action="gateway.rejected", outcome="denied", actor_label="gateway",
+                ip_address=client_ip(request), details={"url": url[:200], "reason": exc.detail},
+            )
+            await db.commit()
+            raise
+        # Navigable by the browser, off-limits to the scanner: report UNKNOWN and
+        # let the user decide, rather than refusing with no way forward.
+        scan = await _unscannable_scan(db, url, exc)
 
-    recent = await db.scalar(
+    recent = None if scan is not None else await db.scalar(
         select(UrlScan)
         .where(UrlScan.url_hash == sha256(parsed.normalised))
         .order_by(desc(UrlScan.created_at))
@@ -90,7 +215,16 @@ async def interstitial(
         and recent.completed_at
         and (datetime.now(timezone.utc) - recent.completed_at).total_seconds() < _REUSE_SECONDS
     )
-    scan = recent if fresh else await scan_url(db, url, context="gateway")
+    if scan is None:
+        if fresh:
+            scan = recent
+        else:
+            try:
+                scan = await scan_url(db, url, context="gateway")
+            except ScanRejected as exc:
+                if not _can_offer_choice(exc, url):
+                    raise
+                scan = await _unscannable_scan(db, url, exc, parsed)
 
     signals = (await db.scalars(
         select(SecuritySignal)
@@ -135,6 +269,7 @@ async def interstitial(
             for d in detections if not d.is_suppressed
         ],
         "unavailable": list(scan.unavailable or []),
+        "unscannable_reason": scan.error_detail if scan.status is ScanStatus.BLOCKED else None,
         "anonymiser_note": (
             "Original IP: Not observable" if any("hosting" in x for x in (scan.unavailable or []))
             else None
@@ -193,17 +328,14 @@ async def gateway_explanation(
     scan_id: uuid.UUID, request: Request, db: DB,
     token: str = Query(min_length=8, max_length=128),
 ):
-    """A gateway-scoped AI explanation. Deliberately separate from the authenticated
-    ``GET /scans/{id}/analysis`` endpoint: this one is reachable by anyone holding a
-    valid, time-bound gateway token for *this* scan (the same proof-of-possession the
-    BACK/PROCEED decision requires), never by scan id alone, and it returns a sanitised
-    subset of the analysis — no internal ids, no tool traces.
+    """Dataset-backed explanation for the checkpoint. No model is involved.
 
-    The AI never runs its own checks here. It only interprets the same deterministic
-    evidence already shown on the interstitial, through the existing grounding-guarded
-    ``analyse()`` pipeline, and degrades to a labelled deterministic fallback exactly as
-    the authenticated path does. UNKNOWN-band scans are reported as insufficient evidence,
-    never silently upgraded to a reassuring verdict.
+    Reachable by anyone holding a valid, time-bound gateway token for *this* scan
+    (the same proof-of-possession the BACK/PROCEED decision requires), never by
+    scan id alone. It returns only editorial text keyed to signals that actually
+    fired on this scan, so nothing here can reference evidence the scan did not
+    produce. UNKNOWN-band scans are reported as insufficient evidence rather than
+    softened into a reassuring verdict.
     """
     if not verify_gateway_token(scan_id, token):
         raise Forbidden("Decision token is invalid or expired")
@@ -214,38 +346,20 @@ async def gateway_explanation(
 
     limiter.check(f"gateway_explain:{client_ip(request)}", settings.rate_limit_scan_per_min)
 
-    analysis = await db.scalar(
-        select(AIAnalysis)
-        .where(AIAnalysis.subject_type == "url_scan", AIAnalysis.subject_id == scan_id)
-        .order_by(desc(AIAnalysis.created_at))
-    )
-    if analysis is None:
-        if not settings.llm_available:
-            return {
-                "status": "unavailable", "explanation": None, "confidence": "high",
-                "ai_generated": False,
-            }
-        from app.agent.runner import analyse
+    fired = (await db.scalars(
+        select(SecuritySignal)
+        .where(SecuritySignal.scan_id == scan_id, SecuritySignal.triggered.is_(True))
+        .order_by(desc(SecuritySignal.contribution))
+    )).all()
+    detections = (await db.scalars(
+        select(ThreatDetection)
+        .where(ThreatDetection.scan_id == scan_id, ThreatDetection.is_suppressed.is_(False))
+    )).all()
 
-        try:
-            analysis = await asyncio.wait_for(analyse(db, "url_scan", scan_id), timeout=_EXPLAIN_TIMEOUT_SECONDS)
-            await db.commit()
-        except TimeoutError:
-            await db.rollback()
-            return {
-                "status": "pending", "explanation": None, "confidence": "high",
-                "ai_generated": False,
-            }
-
-    status = (
-        "insufficient_evidence" if scan.risk_band is RiskBand.UNKNOWN
-        else "fallback" if analysis.is_fallback
-        else "ready"
+    return explain_scan(
+        band=scan.risk_band,
+        fired_codes=[s.code for s in fired],
+        detection_categories=[d.category.value for d in detections],
+        coverage=float(scan.evidence_coverage or 0),
+        unavailable=list(scan.unavailable or []),
     )
-    return {
-        "status": status,
-        "explanation": analysis.simple_explanation,
-        "confidence": analysis.uncertainty_level,
-        "ai_generated": not analysis.is_fallback,
-        "grounding_passed": analysis.grounding_passed,
-    }

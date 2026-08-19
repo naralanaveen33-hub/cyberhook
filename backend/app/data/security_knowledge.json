@@ -1,0 +1,328 @@
+{
+  "version": "1.0",
+  "note": "Local security knowledge base. Converts deterministic scanner signals into a plain-language threat type, explanation and advice. No model, no network call, no inference — only a lookup. It NEVER produces or alters the risk score: the deterministic engine remains the sole source of truth for that.",
+  "priority_note": "Lower `priority` wins when several categories match. Order is fixed so the same evidence always yields the same primary threat.",
+  "categories": [
+    {
+      "id": "phishing",
+      "name": "Phishing",
+      "priority": 1,
+      "classifier_categories": [
+        "PHISHING"
+      ],
+      "description": "The page shows characteristics commonly associated with impersonating a trusted service to collect personal details.",
+      "indicators": [
+        "CREDENTIAL_FORM_UNTRUSTED",
+        "BRAND_SIMILARITY_HIGH",
+        "DOMAIN_AGE_UNDER_30D",
+        "TLS_ABSENT",
+        "EXTERNAL_FORM_POST",
+        "SUSPICIOUS_KEYWORDS"
+      ],
+      "recommendations": [
+        "Do not enter passwords, payment details, or one-time codes.",
+        "Open the official site from a bookmark or search instead of this link.",
+        "If you already entered a password, change it on the real site now."
+      ]
+    },
+    {
+      "id": "credential_theft",
+      "name": "Credential Theft",
+      "priority": 1,
+      "classifier_categories": [
+        "CREDENTIAL_HARVEST"
+      ],
+      "description": "The destination asks for sign-in details in a context that cannot be verified as genuine.",
+      "indicators": [
+        "CREDENTIAL_FORM_UNTRUSTED",
+        "EXTERNAL_FORM_POST",
+        "TLS_ABSENT",
+        "SUSPICIOUS_KEYWORDS"
+      ],
+      "recommendations": [
+        "Do not sign in through this link.",
+        "Go to the service directly and sign in there instead.",
+        "Enable two-factor authentication if you have not already."
+      ]
+    },
+    {
+      "id": "malware_distribution",
+      "name": "Malware Distribution",
+      "priority": 2,
+      "classifier_categories": [
+        "MALWARE_DISTRIBUTION"
+      ],
+      "description": "The destination is associated with distributing harmful software.",
+      "indicators": [
+        "REPUTATION_MALICIOUS",
+        "REPUTATION_SUSPICIOUS",
+        "FREE_HOSTING",
+        "SUSPICIOUS_TLD"
+      ],
+      "recommendations": [
+        "Do not download or open anything from this destination.",
+        "Run a malware scan if you already opened something from this site."
+      ]
+    },
+    {
+      "id": "malicious_download",
+      "name": "Suspicious Download",
+      "priority": 2,
+      "classifier_categories": [],
+      "description": "The page offers a file download from a destination with no established trust.",
+      "indicators": [
+        "DOWNLOAD_OFFERED",
+        "DOMAIN_AGE_UNDER_30D",
+        "FREE_HOSTING",
+        "SUSPICIOUS_TLD"
+      ],
+      "recommendations": [
+        "Do not open the downloaded file.",
+        "Delete it without running it if a download already started.",
+        "Obtain software from the vendor's official site instead."
+      ]
+    },
+    {
+      "id": "command_and_control",
+      "name": "Command and Control",
+      "priority": 3,
+      "classifier_categories": [],
+      "domain": "network",
+      "description": "Network pattern consistent with a device contacting a remote controller.",
+      "indicators": [
+        "RARE_DESTINATION",
+        "OFF_HOURS_ACTIVITY",
+        "PROTOCOL_DEVIATION"
+      ],
+      "recommendations": [
+        "Review what the device was doing at the time.",
+        "Isolate the device if the pattern repeats."
+      ]
+    },
+    {
+      "id": "data_exfiltration",
+      "name": "Data Exfiltration",
+      "priority": 3,
+      "classifier_categories": [],
+      "domain": "network",
+      "description": "Outbound volume well above this device's own established baseline.",
+      "indicators": [
+        "VOLUME_SPIKE",
+        "RARE_DESTINATION"
+      ],
+      "recommendations": [
+        "Check whether a backup, sync, or update explains the volume.",
+        "Investigate the destination if no ordinary explanation exists."
+      ]
+    },
+    {
+      "id": "homograph_attack",
+      "name": "Homograph Attack",
+      "priority": 4,
+      "classifier_categories": [],
+      "description": "The address mixes character sets so it can display as a familiar name while pointing elsewhere.",
+      "indicators": [
+        "HOMOGRAPH_SUSPECTED",
+        "AT_SYMBOL_IN_URL"
+      ],
+      "recommendations": [
+        "Treat the displayed domain name as unreliable.",
+        "Reach the site through a search engine or bookmark instead."
+      ]
+    },
+    {
+      "id": "typosquatting",
+      "name": "Typosquatting",
+      "priority": 5,
+      "classifier_categories": [
+        "TYPOSQUAT"
+      ],
+      "description": "The domain closely resembles a well-known brand's domain, a common way to impersonate it.",
+      "indicators": [
+        "BRAND_SIMILARITY_HIGH",
+        "HOMOGRAPH_SUSPECTED",
+        "EXCESSIVE_SUBDOMAINS"
+      ],
+      "recommendations": [
+        "Read the domain name character by character before trusting it.",
+        "Open the brand's real site directly instead of using this link.",
+        "Do not enter account details on a look-alike domain."
+      ]
+    },
+    {
+      "id": "scam",
+      "name": "Scam",
+      "priority": 6,
+      "classifier_categories": [
+        "SCAM"
+      ],
+      "description": "The destination shows patterns commonly used in fraudulent offers or fake stores.",
+      "indicators": [
+        "SUSPICIOUS_KEYWORDS",
+        "FREE_HOSTING",
+        "DOMAIN_AGE_UNDER_30D",
+        "SUSPICIOUS_TLD"
+      ],
+      "recommendations": [
+        "Do not send money or share payment details.",
+        "Check the seller or offer independently before acting."
+      ]
+    },
+    {
+      "id": "suspicious_redirect",
+      "name": "Suspicious Redirect",
+      "priority": 7,
+      "classifier_categories": [
+        "SUSPICIOUS_REDIRECT"
+      ],
+      "description": "The link does not lead directly where it appears to; it passes through other destinations first.",
+      "indicators": [
+        "EXCESSIVE_REDIRECTS",
+        "CROSS_DOMAIN_REDIRECT",
+        "HTTPS_DOWNGRADE",
+        "SHORTENER_INVOLVED"
+      ],
+      "recommendations": [
+        "Check the final destination shown above before continuing.",
+        "Be cautious if the final site is not the one you expected."
+      ]
+    },
+    {
+      "id": "url_obfuscation",
+      "name": "URL Obfuscation",
+      "priority": 8,
+      "classifier_categories": [],
+      "description": "The address is structured so its real destination is hard to read.",
+      "indicators": [
+        "AT_SYMBOL_IN_URL",
+        "URL_EXCESSIVE_LENGTH",
+        "HIGH_ENTROPY_HOST",
+        "EXCESSIVE_SUBDOMAINS"
+      ],
+      "recommendations": [
+        "Compare the destination shown above with where you expected to go.",
+        "Avoid links whose address you cannot read and understand."
+      ]
+    },
+    {
+      "id": "suspicious_ip",
+      "name": "Direct IP Address",
+      "priority": 9,
+      "classifier_categories": [],
+      "description": "The link points at a raw IP address rather than a domain name, which legitimate sites rarely do.",
+      "indicators": [
+        "IP_LITERAL_HOST",
+        "RARE_DESTINATION"
+      ],
+      "recommendations": [
+        "Be cautious: there is no domain name to verify here.",
+        "Do not enter personal information on a bare IP address."
+      ]
+    },
+    {
+      "id": "suspicious_port",
+      "name": "Unusual Port Activity",
+      "priority": 10,
+      "classifier_categories": [],
+      "domain": "network",
+      "description": "Activity across many ports, consistent with scanning for open services.",
+      "indicators": [
+        "PORT_SCAN_PATTERN",
+        "CONNECTION_BURST"
+      ],
+      "recommendations": [
+        "Confirm whether the device is running a legitimate scanning tool.",
+        "Investigate the device if the activity is unexpected."
+      ]
+    },
+    {
+      "id": "suspicious_domain",
+      "name": "Suspicious Domain",
+      "priority": 11,
+      "classifier_categories": [
+        "NEWLY_REGISTERED",
+        "ANONYMISED_INFRA",
+        "UNCLASSIFIED"
+      ],
+      "description": "The domain has little or no established history, which is common for short-lived campaign sites.",
+      "indicators": [
+        "DOMAIN_AGE_UNDER_30D",
+        "WHOIS_PRIVACY",
+        "LOW_TTL",
+        "NO_MX_RECORD",
+        "FREE_HOSTING",
+        "SUSPICIOUS_TLD",
+        "ANONYMISED_HOSTING",
+        "TLS_SELF_SIGNED",
+        "TLS_RECENTLY_ISSUED"
+      ],
+      "recommendations": [
+        "A very new domain is not automatically harmful, but it cannot be vouched for.",
+        "Avoid entering payment or account details until you can verify the site."
+      ]
+    },
+    {
+      "id": "unknown",
+      "name": "Unknown",
+      "priority": 99,
+      "classifier_categories": [],
+      "description": "There was not enough evidence to identify a threat type.",
+      "indicators": [],
+      "recommendations": [
+        "Treat this link with caution.",
+        "Open the site from a bookmark or search if you need it."
+      ]
+    }
+  ],
+  "indicators": {
+    "REPUTATION_MALICIOUS": "A threat-intelligence source lists this address as malicious",
+    "REPUTATION_SUSPICIOUS": "A threat-intelligence source has flagged this address as suspicious",
+    "DOMAIN_AGE_UNDER_30D": "The domain was registered very recently",
+    "BRAND_SIMILARITY_HIGH": "The domain closely resembles a well-known brand's domain",
+    "CREDENTIAL_FORM_UNTRUSTED": "The page asks for sign-in details on an unverified domain",
+    "TLS_ABSENT": "The connection is not encrypted",
+    "TLS_SELF_SIGNED": "The site's security certificate is self-issued and cannot be verified",
+    "TLS_RECENTLY_ISSUED": "The site's security certificate was issued very recently",
+    "HOMOGRAPH_SUSPECTED": "The address mixes character sets that can disguise the real name",
+    "IP_LITERAL_HOST": "The link points at a raw IP address instead of a domain name",
+    "HTTPS_DOWNGRADE": "The link drops from an encrypted to an unencrypted connection",
+    "EXCESSIVE_REDIRECTS": "The link passes through an unusual number of redirects",
+    "CROSS_DOMAIN_REDIRECT": "The link redirects to a different domain than it started on",
+    "AT_SYMBOL_IN_URL": "The address uses an '@' that can hide the real destination",
+    "SUSPICIOUS_TLD": "The domain ending is one frequently abused for short-lived sites",
+    "SUSPICIOUS_KEYWORDS": "The address contains sign-in or account-related wording",
+    "EXTERNAL_FORM_POST": "The page sends submitted data to a different site",
+    "HIGH_ENTROPY_HOST": "The host name looks machine-generated rather than chosen",
+    "ANONYMISED_HOSTING": "The destination is hosted behind anonymising infrastructure",
+    "EXCESSIVE_SUBDOMAINS": "The address stacks unusually many subdomains",
+    "SHORTENER_INVOLVED": "A link shortener hides the true destination",
+    "FREE_HOSTING": "The site is on a free hosting provider",
+    "NO_MX_RECORD": "The domain cannot receive email, unusual for a real business",
+    "URL_EXCESSIVE_LENGTH": "The address is unusually long",
+    "LOW_TTL": "The domain's DNS settings allow it to move hosts rapidly",
+    "WHOIS_PRIVACY": "The domain's owner details are hidden",
+    "DOWNLOAD_OFFERED": "The page offers a file download",
+    "VOLUME_SPIKE": "Outbound traffic well above this device's normal baseline",
+    "RARE_DESTINATION": "The device contacted a destination not previously seen on this network",
+    "CONNECTION_BURST": "An unusual number of connections in a short period",
+    "PORT_SCAN_PATTERN": "Activity shaped like scanning for open ports",
+    "OFF_HOURS_ACTIVITY": "Activity outside this device's usual active hours",
+    "PROTOCOL_DEVIATION": "Protocol mix differs from this device's established pattern"
+  },
+  "bands": {
+    "LOW": "No significant suspicious indicators were detected from the available evidence.",
+    "MEDIUM": "Some characteristics of this link warrant caution.",
+    "HIGH": "Multiple suspicious characteristics were detected.",
+    "CRITICAL": "Multiple strong indicators of a harmful destination were detected.",
+    "UNKNOWN": "There was not enough evidence to assess this link. That is not the same as it being safe."
+  },
+  "analysis_notes": {
+    "FULL": "All available checks completed.",
+    "PARTIAL": "Not every check could be completed, or few signals were conclusive. This assessment covers only what could be safely analysed.",
+    "INSUFFICIENT": "Too little evidence was available to assess this destination."
+  },
+  "low_risk": {
+    "summary": "No significant suspicious indicators were detected from the available evidence.",
+    "recommendation": "Continue using normal browsing precautions."
+  }
+}

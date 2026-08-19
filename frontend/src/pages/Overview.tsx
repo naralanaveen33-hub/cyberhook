@@ -1,146 +1,264 @@
+import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import {
-  Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
-} from "recharts";
 import { api } from "@/api/client";
-import { Badge, Card, Empty, ErrorBox, Loading, Stat, TimeAgo } from "@/components/ui";
+import { Badge, Card, ErrorBox, Loading, TimeAgo } from "@/components/ui";
 import { useWsEvent } from "@/hooks/useWebSocket";
 
-const BAND_COLOUR: Record<string, string> = {
-  LOW: "#22c55e", MEDIUM: "#eab308", HIGH: "#f97316", CRITICAL: "#ef4444", UNKNOWN: "#8b95a5",
-};
+/** The network dashboard. Deliberately answers only five questions:
+ *  is my network protected, how many devices, is any suspicious, what is the
+ *  network doing, and is there an alert I should know about.
+ *
+ *  Link protection is a separate experience and lives in the browser checkpoint,
+ *  not here. */
 
 interface Summary {
-  scans: { total: number; by_band: Record<string, number> };
   devices: { total: number; active: number; new_24h: number; high_risk: number };
-  incidents: { open: number; investigating: number; critical: number; resolved: number };
   alerts: { unacknowledged: number };
   monitor: { status: string; last_batch_at: string | null; authorized_cidrs: string[] };
+}
+interface Device {
+  id: string;
+  hostname: string | null;
+  vendor: string | null;
+  last_ip: string | null;
+  os_guess: string | null;
+  device_type: string | null;
+  status: string;
+  risk_band: string;
+  risk_score: number;
+  last_seen_at: string;
+}
+interface TrafficPoint { bytes_sent: number; bytes_received: number; connections: number }
+interface Alert {
+  id: string; title: string; message: string; severity: string;
+  created_at: string; device_id: string | null;
+}
+
+function bytes(n: number): string {
+  if (!n) return "0 B";
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  const i = Math.min(Math.floor(Math.log(n) / Math.log(1024)), units.length - 1);
+  return `${(n / 1024 ** i).toFixed(i ? 1 : 0)} ${units[i]}`;
+}
+
+function deviceIcon(d: Device): string {
+  const t = `${d.device_type ?? ""} ${d.vendor ?? ""} ${d.hostname ?? ""}`.toLowerCase();
+  if (/phone|android|ios|mobile/.test(t)) return "📱";
+  if (/tv|roku|chromecast|media/.test(t)) return "📺";
+  if (/router|gateway|ubiquiti|cisco/.test(t)) return "🌐";
+  if (/pi|sensor|esp|iot/.test(t)) return "🔌";
+  return "💻";
 }
 
 export default function Overview() {
   const qc = useQueryClient();
+
   const summary = useQuery({
     queryKey: ["dashboard", "summary"],
     queryFn: () => api.get<Summary>("/dashboard/summary"),
     refetchInterval: 30_000,
   });
-  const activity = useQuery({
-    queryKey: ["dashboard", "activity"],
-    queryFn: () => api.get<any[]>("/dashboard/activity?limit=12"),
+  const devices = useQuery({
+    queryKey: ["devices", "overview"],
+    queryFn: () => api.get<Device[]>("/devices?limit=6"),
     refetchInterval: 30_000,
   });
-  const trend = useQuery({
-    queryKey: ["dashboard", "trend"],
-    queryFn: () => api.get<{ date: string; bands: Record<string, number> }[]>("/dashboard/risk-trend?days=7"),
+  const traffic = useQuery({
+    queryKey: ["traffic", "overview"],
+    queryFn: () => api.get<{ series: TrafficPoint[] }>("/traffic/overview"),
+    refetchInterval: 30_000,
+  });
+  const alerts = useQuery({
+    queryKey: ["alerts", "overview"],
+    queryFn: () => api.get<{ items: Alert[] } | Alert[]>("/alerts?limit=3"),
+    refetchInterval: 30_000,
   });
 
-  // Live events invalidate rather than patch: one refetch is simpler than
-  // reconciling five aggregates by hand, and the payloads are small.
-  useWsEvent(["URL_SCANNED", "INCIDENT_CREATED", "TRAFFIC_ANOMALY", "ALERT_RAISED"], () => {
-    qc.invalidateQueries({ queryKey: ["dashboard"] });
-  });
+  useWsEvent(
+    ["DEVICE_DISCOVERED", "TRAFFIC_ANOMALY", "DEVICE_RISK_CHANGED", "ALERT_RAISED"],
+    () => {
+      qc.invalidateQueries({ queryKey: ["dashboard"] });
+      qc.invalidateQueries({ queryKey: ["devices"] });
+      qc.invalidateQueries({ queryKey: ["alerts"] });
+    },
+  );
+
+  // Protection status is reported by the extension itself — `active` means the
+  // content script is present, `armed` means Chrome actually holds the
+  // interception rule. Without both we say UNKNOWN rather than claiming
+  // protection that may not exist.
+  const [ext, setExt] = useState<"active" | "degraded" | "unknown">("unknown");
+  useEffect(() => {
+    const read = () => {
+      const r = document.documentElement;
+      if (r.getAttribute("data-cybersentinel-active") !== "true") return setExt("unknown");
+      setExt(r.getAttribute("data-cybersentinel-armed") === "true" ? "active" : "degraded");
+    };
+    read();
+    const t = setInterval(read, 2000);
+    return () => clearInterval(t);
+  }, []);
 
   if (summary.isLoading) return <Loading />;
   if (summary.error) return <ErrorBox error={summary.error} />;
   const s = summary.data!;
 
-  const chartData = (trend.data ?? []).map((d) => ({
-    date: d.date.slice(5),
-    ...d.bands,
-  }));
+  const deviceList = devices.data ?? [];
+  const series = traffic.data?.series ?? [];
+  const recent = series.slice(-12);
+  const totals = series.reduce(
+    (a, p) => ({
+      sent: a.sent + p.bytes_sent,
+      recv: a.recv + p.bytes_received,
+      conns: a.conns + p.connections,
+    }),
+    { sent: 0, recv: 0, conns: 0 },
+  );
+  const peak = Math.max(1, ...recent.map((p) => Math.max(p.bytes_sent, p.bytes_received)));
+  const alertList = Array.isArray(alerts.data) ? alerts.data : alerts.data?.items ?? [];
+
+  const monitorLive = s.monitor.status === "healthy" || s.monitor.status === "ok";
+  const worst = deviceList.reduce(
+    (w, d) => (["CRITICAL", "HIGH"].includes(d.risk_band) ? d : w),
+    null as Device | null,
+  );
+  const networkRisk = worst ? worst.risk_band : deviceList.length ? "LOW" : "UNKNOWN";
 
   return (
     <>
-      <h2>Overview</h2>
-      <p className="subtitle">Live state of link scanning and the authorized monitored network.</p>
-
-      <div className="grid cols-4" style={{ marginBottom: 16 }}>
-        <Stat label="Scans (24h)" value={s.scans.total}
-              hint={`${s.scans.by_band.CRITICAL ?? 0} critical · ${s.scans.by_band.HIGH ?? 0} high`} />
-        <Stat label="Devices" value={s.devices.total}
-              hint={`${s.devices.active} active · ${s.devices.new_24h} new`} />
-        <Stat label="Open incidents" value={s.incidents.open + s.incidents.investigating}
-              hint={`${s.incidents.critical} critical`} />
-        <Stat label="Unacknowledged alerts" value={s.alerts.unacknowledged} />
+      <div className="row" style={{ justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
+        <div>
+          <h2 style={{ margin: 0, border: "none" }}>Network Security</h2>
+          <p className="faint" style={{ margin: "2px 0 0" }}>
+            Passive monitoring of your authorized network.
+          </p>
+        </div>
+        {ext === "active" && <span className="badge LOW">🟢 Link protection active</span>}
+        {ext === "degraded" && <span className="badge MEDIUM">🟡 Link protection degraded</span>}
+        {ext === "unknown" && <span className="badge UNKNOWN">⚪ Link protection status unknown</span>}
       </div>
 
-      <div className="grid cols-2">
-        <Card title="Risk distribution (7 days)">
-          {chartData.length === 0 ? (
-            <Empty>No scans in this window.</Empty>
+      {/* 1. Is my network protected? 2. How many devices? 3. Anything suspicious? */}
+      <div className="grid-4" style={{ marginBottom: 18 }}>
+        <Card>
+          <div className="faint">Monitor</div>
+          <div style={{ fontSize: 20, fontWeight: 700 }}>
+            {monitorLive ? "🟢 Active" : "🔴 No data"}
+          </div>
+          <div className="faint">
+            {s.monitor.last_batch_at ? <>updated <TimeAgo at={s.monitor.last_batch_at} /></> : "never"}
+          </div>
+        </Card>
+        <Card>
+          <div className="faint">Authorized network</div>
+          <div style={{ fontSize: 16, fontWeight: 700, fontFamily: "var(--mono)" }}>
+            {s.monitor.authorized_cidrs?.length ? s.monitor.authorized_cidrs.join(", ") : "not configured"}
+          </div>
+        </Card>
+        <Card>
+          <div className="faint">Devices online</div>
+          <div style={{ fontSize: 24, fontWeight: 700 }}>{s.devices.active}</div>
+          <div className="faint">{s.devices.total} known</div>
+        </Card>
+        <Card>
+          <div className="faint">Network risk</div>
+          <div style={{ marginTop: 4 }}><Badge value={networkRisk} /></div>
+          <div className="faint">
+            {s.devices.high_risk > 0 ? `${s.devices.high_risk} device(s) need attention` : "no device flagged"}
+          </div>
+        </Card>
+      </div>
+
+      {/* 4. What is the network doing? */}
+      <div style={{ marginBottom: 18 }}>
+      <Card title="Network traffic">
+        {recent.length === 0 ? (
+          <p className="faint">No traffic observed yet.</p>
+        ) : (
+          <>
+            <div className="row" style={{ gap: 28, marginBottom: 14 }}>
+              <div>
+                <div className="faint">Downloaded</div>
+                <div style={{ fontSize: 20, fontWeight: 700 }}>{bytes(totals.recv)}</div>
+              </div>
+              <div>
+                <div className="faint">Uploaded</div>
+                <div style={{ fontSize: 20, fontWeight: 700 }}>{bytes(totals.sent)}</div>
+              </div>
+              <div>
+                <div className="faint">Connections</div>
+                <div style={{ fontSize: 20, fontWeight: 700 }}>{totals.conns.toLocaleString()}</div>
+              </div>
+            </div>
+            <div style={{ display: "flex", alignItems: "flex-end", gap: 4, height: 70 }}>
+              {recent.map((p, i) => (
+                <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: 2 }}>
+                  <div title={`down ${bytes(p.bytes_received)}`}
+                       style={{ height: `${(p.bytes_received / peak) * 46}px`, background: "#38bdf8", borderRadius: 2 }} />
+                  <div title={`up ${bytes(p.bytes_sent)}`}
+                       style={{ height: `${(p.bytes_sent / peak) * 18}px`, background: "#22c55e", borderRadius: 2 }} />
+                </div>
+              ))}
+            </div>
+            <div className="faint" style={{ marginTop: 6 }}>
+              <span style={{ color: "#38bdf8" }}>■</span> download{" "}
+              <span style={{ color: "#22c55e", marginLeft: 8 }}>■</span> upload
+            </div>
+          </>
+        )}
+      </Card>
+      </div>
+
+      <div className="grid-2">
+        <Card title="Connected devices"
+              actions={<Link to="/devices" className="btn">View all</Link>}>
+          {deviceList.length === 0 ? (
+            <p className="faint">No devices observed yet.</p>
           ) : (
-            <ResponsiveContainer width="100%" height={220}>
-              <BarChart data={chartData}>
-                <CartesianGrid stroke="#1f2a37" vertical={false} />
-                <XAxis dataKey="date" stroke="#64748b" fontSize={11} />
-                <YAxis stroke="#64748b" fontSize={11} allowDecimals={false} />
-                <Tooltip contentStyle={{ background: "#121821", border: "1px solid #2c3a4b" }} />
-                {["LOW", "MEDIUM", "HIGH", "CRITICAL", "UNKNOWN"].map((band) => (
-                  <Bar key={band} dataKey={band} stackId="a" fill={BAND_COLOUR[band]} />
+            <table className="table">
+              <thead>
+                <tr><th>Device</th><th>IP</th><th>OS</th><th>Status</th><th>Risk</th></tr>
+              </thead>
+              <tbody>
+                {deviceList.map((d) => (
+                  <tr key={d.id}>
+                    <td>
+                      <Link to={`/devices/${d.id}`}>
+                        {deviceIcon(d)} {d.hostname ?? d.vendor ?? "Unrecognised device"}
+                      </Link>
+                    </td>
+                    <td style={{ fontFamily: "var(--mono)", fontSize: 12 }}>{d.last_ip ?? "—"}</td>
+                    {/* Never guessed: the monitor reports what it observed, or nothing. */}
+                    <td className="faint">{d.os_guess ?? d.device_type ?? "Unknown"}</td>
+                    <td>{d.status === "ACTIVE" ? "🟢 Online" : "⚪ Offline"}</td>
+                    <td><Badge value={d.risk_band} /></td>
+                  </tr>
                 ))}
-              </BarChart>
-            </ResponsiveContainer>
+              </tbody>
+            </table>
           )}
         </Card>
 
-        <Card title="Monitor status">
-          <div className="row">
-            <Badge value={s.monitor.status === "healthy" ? "LOW" : "MEDIUM"} />
-            <span>{s.monitor.status}</span>
-          </div>
-          <div className="faint" style={{ marginTop: 8 }}>
-            Last batch:{" "}
-            {s.monitor.last_batch_at ? <TimeAgo at={s.monitor.last_batch_at} /> : "never"}
-          </div>
-          <div className="field" style={{ marginTop: 12 }}>
-            <label>Authorized networks</label>
-            {s.monitor.authorized_cidrs.length ? (
-              <div className="pill-row">
-                {s.monitor.authorized_cidrs.map((c) => <span key={c} className="tag mono">{c}</span>)}
-              </div>
-            ) : (
-              <div className="faint">None configured — monitoring is inactive.</div>
-            )}
-          </div>
-          <div className="note-box">
-            CyberSentinel observes only the networks listed above, passively, and captures no
-            packet payloads.
-          </div>
-        </Card>
-      </div>
-
-      <div style={{ marginTop: 16 }}>
-        <Card title="Recent activity">
-          {!activity.data?.length ? (
-            <Empty />
+        {/* 5. Is there an alert I should know about? */}
+        <Card title="Recent alerts"
+              actions={<Link to="/alerts" className="btn">View all</Link>}>
+          {alertList.length === 0 ? (
+            <p className="faint">No alerts. Nothing needs your attention.</p>
           ) : (
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>When</th><th>Type</th><th>Detail</th><th>Level</th></tr>
-                </thead>
-                <tbody>
-                  {activity.data.map((item) => (
-                    <tr key={`${item.type}-${item.id}`}>
-                      <td className="faint"><TimeAgo at={item.at} /></td>
-                      <td className="mono faint">{item.type}</td>
-                      <td>
-                        {item.type === "incident" ? (
-                          <Link to={`/incidents/${item.id}`}>{item.title}</Link>
-                        ) : item.type === "url_scan" ? (
-                          <Link to={`/scans/${item.id}`}>{item.title}</Link>
-                        ) : (
-                          item.title
-                        )}
-                      </td>
-                      <td><Badge value={item.band ?? item.severity ?? "INFO"} /></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            alertList.slice(0, 3).map((a) => (
+              <div key={a.id} className="warn-box" style={{ marginBottom: 8 }}>
+                <div className="row" style={{ justifyContent: "space-between" }}>
+                  <strong>{a.title}</strong>
+                  <Badge value={a.severity} />
+                </div>
+                <div className="faint" style={{ marginTop: 2 }}>{a.message}</div>
+                <div className="faint" style={{ marginTop: 4 }}>
+                  <TimeAgo at={a.created_at} />
+                  {a.device_id && <> · <Link to={`/devices/${a.device_id}`}>View device</Link></>}
+                </div>
+              </div>
+            ))
           )}
         </Card>
       </div>

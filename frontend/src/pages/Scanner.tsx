@@ -33,15 +33,21 @@ export default function Scanner() {
 
   return (
     <>
-      <h2>URL Scanner</h2>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+        <h2>Manual URL Analysis</h2>
+        <span className="tag" style={{ background: "#334155", color: "#94a3b8" }}>Advanced / Security Analyst Tool</span>
+      </div>
       <p className="subtitle">
-        Analyse a link before anything opens it. Nothing is downloaded or executed, and no
-        credentials are ever submitted to the destination.
+        Manually investigate a URL without opening it in a browser. Browser link protection operates automatically via the CyberSentinel Extension.
       </p>
 
-      <Card>
+      <div className="note-box" style={{ marginBottom: 16, background: "#1e293b", borderColor: "#334155" }}>
+        💡 <strong>Investigation Note:</strong> End-users do not need to paste URLs here. Clicking links in Chrome/Edge automatically triggers CyberSentinel interception and security checks.
+      </div>
+
+      <Card title="Analyze Suspicious URL">
         <div className="field">
-          <label htmlFor="url">Link to check</label>
+          <label htmlFor="url">URL to investigate</label>
           <input
             id="url"
             value={url}
@@ -62,7 +68,7 @@ export default function Scanner() {
         )}
         {validate.data?.ok && (
           <div className="note-box" style={{ marginBottom: 10 }}>
-            Will scan <code>{validate.data.normalised_url}</code>
+            Will analyze <code>{validate.data.normalised_url}</code>
             {validate.data.warnings?.length > 0 && (
               <ul style={{ margin: "6px 0 0", paddingLeft: 18 }}>
                 {validate.data.warnings.map((w: string) => <li key={w}>{w}</li>)}
@@ -75,40 +81,40 @@ export default function Scanner() {
         <div className="row">
           <button className="primary" disabled={!url.trim() || scan.isPending}
                   onClick={() => scan.mutate(url.trim())}>
-            {scan.isPending ? "Scanning…" : "Scan link"}
+            {scan.isPending ? "Analyzing…" : "Analyze URL"}
           </button>
           <a className="btn" href={`/gateway?u=${encodeURIComponent(url)}`}
              target="_blank" rel="noreferrer">
-            Open in gateway
+            Open in Gateway Interstitial
           </a>
         </div>
       </Card>
 
       {scan.data && (
         <div style={{ marginTop: 16 }}>
-          <Card title="Latest result">
+          <Card title="Analysis Result">
             <ScoreBlock
               score={scan.data.risk.score}
               band={scan.data.risk.band}
               confidence={scan.data.risk.confidence}
               coverage={scan.data.risk.evidence_coverage}
             />
-            <Link to={`/scans/${scan.data.scan_id}`}>Open full result →</Link>
+            <Link to={`/scans/${scan.data.scan_id}`}>Open full investigation result →</Link>
           </Card>
         </div>
       )}
 
       <div style={{ marginTop: 16 }}>
-        <Card title="Recent scans">
+        <Card title="Recent Investigated URLs">
           {history.isLoading ? (
             <Loading />
           ) : !history.data?.items?.length ? (
-            <Empty>No scans yet.</Empty>
+            <Empty>No URL investigations recorded yet.</Empty>
           ) : (
             <div className="table-wrap">
               <table>
                 <thead>
-                  <tr><th>When</th><th>Domain</th><th>Score</th><th>Band</th><th>Gateway</th></tr>
+                  <tr><th>When</th><th>Domain</th><th>Score</th><th>Band</th><th>Gateway Decision</th></tr>
                 </thead>
                 <tbody>
                   {history.data.items.map((s) => (

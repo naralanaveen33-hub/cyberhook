@@ -2,55 +2,83 @@
 <html>
 <head>
 <meta charset="utf-8" />
-<title>CyberSentinel</title>
+<title>CyberSentinel Link Guard</title>
 <style>
-  :root { color-scheme: light dark; }
+  :root { color-scheme: dark; }
   body {
-    width: 260px; margin: 0; padding: 14px;
-    font: 13px/1.4 -apple-system, Segoe UI, sans-serif;
-    background: #0f172a; color: #e2e8f0;
+    width: 280px; margin: 0; padding: 16px;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #0f172a; color: #f8fafc;
   }
-  h1 { font-size: 14px; margin: 0 0 12px; display: flex; align-items: center; gap: 6px; }
-  .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; border-bottom: 1px solid #1e293b; padding-bottom: 10px; }
+  .brand { font-size: 15px; font-weight: 800; color: #38bdf8; display: flex; align-items: center; gap: 6px; }
+  .sub { font-size: 11px; color: #64748b; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; }
   .muted { color: #94a3b8; }
-  .status { display: flex; align-items: center; gap: 6px; font-weight: 600; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #64748b; }
-  .dot.on { background: #22c55e; }
+  .val { font-weight: 600; }
+  .status-badge { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; padding: 2px 8px; border-radius: 12px; }
+  .status-badge.on { color: #22c55e; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); }
+  .status-badge.degraded { color: #eab308; background: rgba(234,179,8,0.1); border: 1px solid rgba(234,179,8,0.3); }
+  .status-badge.off, .status-badge.unknown { color: #ef4444; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); }
+  .status-badge.unknown { color: #94a3b8; background: rgba(148,163,184,0.1); border-color: rgba(148,163,184,0.3); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+  .dot.degraded { background: #eab308; }
   .dot.off { background: #ef4444; }
-  .risk { font-weight: 700; }
-  .risk.LOW { color: #22c55e; } .risk.MEDIUM { color: #eab308; }
-  .risk.HIGH { color: #f97316; } .risk.CRITICAL { color: #ef4444; } .risk.UNKNOWN { color: #94a3b8; }
-  button, .toggle {
-    width: 100%; padding: 8px; margin-top: 4px; border-radius: 6px; border: 1px solid #334155;
-    background: #1e293b; color: #e2e8f0; cursor: pointer; font: inherit;
+  .dot.unknown { background: #94a3b8; }
+  .risk-badge { font-weight: 700; padding: 2px 6px; border-radius: 4px; font-size: 11px; }
+  .risk-badge.LOW { color: #22c55e; background: rgba(34,197,94,0.1); }
+  .risk-badge.MEDIUM { color: #eab308; background: rgba(234,179,8,0.1); }
+  .risk-badge.HIGH { color: #f97316; background: rgba(249,115,22,0.1); }
+  .risk-badge.CRITICAL { color: #ef4444; background: rgba(239,68,68,0.1); }
+  .risk-badge.UNKNOWN { color: #94a3b8; background: rgba(148,163,184,0.1); }
+  button {
+    width: 100%; padding: 10px; margin-top: 8px; border-radius: 6px; border: 1px solid #3b82f6;
+    background: #2563eb; color: #ffffff; cursor: pointer; font-weight: 600; font-size: 13px;
   }
-  button:hover { background: #334155; }
-  button.primary { background: #2563eb; border-color: #2563eb; }
+  button:hover { background: #1d4ed8; }
+  button.secondary { background: #1e293b; border-color: #334155; color: #94a3b8; }
+  button.secondary:hover { background: #334155; color: #f8fafc; }
   hr { border: none; border-top: 1px solid #1e293b; margin: 12px 0; }
 </style>
 </head>
 <body>
-  <h1>🛡️ CyberSentinel</h1>
+  <div class="header">
+    <div class="brand"><span>🛡️</span> CyberSentinel</div>
+    <span class="sub">Link Guard</span>
+  </div>
 
   <div class="row">
     <span class="muted">Protection</span>
-    <span class="status"><span id="dot" class="dot"></span><span id="statusText">…</span></span>
+    <span id="statusBadge" class="status-badge unknown"><span id="dot" class="dot unknown"></span><span id="statusText">…</span></span>
   </div>
 
   <div class="row">
-    <span class="muted">Last scan</span>
-    <span id="lastDomain">—</span>
+    <span class="muted">Links checked</span>
+    <span id="linksChecked" class="val">0</span>
   </div>
+
   <div class="row">
-    <span class="muted">Risk</span>
-    <span id="lastRisk" class="risk">—</span>
+    <span class="muted">High/critical seen</span>
+    <span id="threatsDetected" class="val" style="color:#ef4444;">0</span>
   </div>
 
   <hr />
 
-  <button id="toggleProtection">Toggle protection</button>
-  <button id="openDashboard" class="primary">Open Dashboard</button>
-  <button id="openOptions">Settings</button>
+  <div class="row">
+    <span class="muted">Last scanned</span>
+    <span id="lastDomain" class="val" style="font-family:monospace; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">—</span>
+  </div>
+
+  <div class="row">
+    <span class="muted">Risk</span>
+    <span id="lastRisk" class="risk-badge UNKNOWN">—</span>
+  </div>
+
+  <hr />
+
+  <button id="openDashboard">Open Command Center</button>
+  <button id="toggleProtection" class="secondary">Toggle Protection</button>
+  <button id="openOptions" class="secondary">Settings</button>
 
   <script src="popup.js"></script>
 </body>

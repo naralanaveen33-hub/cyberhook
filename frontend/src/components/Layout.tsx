@@ -6,36 +6,21 @@ import { useAuth } from "@/store/auth";
 import { useChannels, useWs, useWsEvent } from "@/hooks/useWebSocket";
 import type { Severity } from "@/types";
 
+//: Five items, deliberately. The remaining pages (scanner, incidents, timeline,
+//: reports, analytics, investigation, tool config) are still routed and still
+//: work — they are simply not part of the primary demonstration surface. Link
+//: protection is a separate experience that lives in the browser checkpoint,
+//: not in this dashboard.
 const NAV = [
-  { group: "Overview", items: [["/", "Overview"]] },
   {
-    group: "Link security",
-    items: [["/scanner", "URL Scanner"], ["/threats", "Threats"]],
-  },
-  {
-    group: "Network",
+    group: "NETWORK SECURITY",
     items: [
-      ["/network", "Network Map"],
+      ["/", "Overview"],
       ["/devices", "Devices"],
       ["/traffic", "Traffic"],
-    ],
-  },
-  {
-    group: "Response",
-    items: [
-      ["/incidents", "Incidents"],
       ["/alerts", "Alerts"],
-      ["/timeline", "Timeline"],
-      ["/investigate", "AI Investigation"],
+      ["/settings", "Settings"],
     ],
-  },
-  {
-    group: "Output",
-    items: [["/reports", "Reports"], ["/analytics", "Analytics"]],
-  },
-  {
-    group: "Admin",
-    items: [["/settings", "Settings"], ["/tools", "Tool Config"]],
   },
 ] as const;
 

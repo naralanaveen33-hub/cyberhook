@@ -75,7 +75,11 @@ class Settings(BaseSettings):
     llm_max_tool_calls: int = 6
     llm_max_tokens: int = 4000
     llm_timeout_seconds: float = 60.0
-    llm_enabled: bool = True
+    # Off by default. The security workflow — scanning, scoring, classification
+    # and explanation — is fully deterministic and never calls a model. The agent
+    # remains available for optional analyst-side investigation only, and must be
+    # switched on explicitly.
+    llm_enabled: bool = False
 
     # --- retention -----------------------------------------------------------
     retention_network_events_days: int = 30

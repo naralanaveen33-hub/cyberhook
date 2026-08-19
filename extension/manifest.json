@@ -1,11 +1,19 @@
 {
   "manifest_version": 3,
   "name": "CyberSentinel Link Guard",
-  "version": "1.0.0",
-  "description": "Intercepts link navigation and routes it through the CyberSentinel security check before the destination loads.",
+  "version": "1.1.0",
+  "description": "Routes link navigation through the CyberSentinel security checkpoint before the destination loads.",
   "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
-  "permissions": ["webNavigation", "storage", "tabs", "scripting"],
-  "background": { "service_worker": "background.js" },
+  "permissions": [
+    "declarativeNetRequest",
+    "webNavigation",
+    "storage"
+  ],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
   "action": {
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
@@ -14,8 +22,8 @@
   "content_scripts": [
     {
       "matches": [
-        "http://localhost:8080/gateway*",
-        "http://127.0.0.1:8080/gateway*"
+        "http://localhost:8080/*",
+        "http://127.0.0.1:8080/*"
       ],
       "js": ["content-gateway.js"],
       "run_at": "document_start"
